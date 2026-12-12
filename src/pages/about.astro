@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="About"
+  description="李沁霖 Chin-Lin Lee，DICOM / FHIR 工程師。智捷醫學 PACS、玳康科技、台中榮總等接案、碩士論文與開源經歷，及現有四個服務。"
+>
+  <h1>李沁霖，Chin-Lin Lee</h1>
+  <p class="lede">DICOM / FHIR 工程師，Node.js + TypeScript</p>
+
+  <p>
+    陽明交通大學生物醫學工程碩士。做醫療影像儲存、傳輸、查詢，也做 FHIR
+    互通。簡單講，就是讓醫院的影像跟病歷，能被其他系統正確讀懂。
+  </p>
+
+  <h2 id="experience">我做過什麼</h2>
+
+  <h3>智捷醫學 <span class="when">2026 年 3–5 月</span></h3>
+  <ul>
+    <li>PACS 開發：DICOM viewer 與 PACS backend。</li>
+    <li>
+      支援 DICOM 傳輸：DIMSE 的 C-FIND、C-STORE、C-MOVE，以及 DICOMweb 的 QIDO-RS、WADO-RS、STOW-RS。
+    </li>
+    <li>
+      釐清 compressed transfer syntax 問題：系統原本只處理 uncompressed 影像，遇到 JPEG
+      壓縮影像無法接收，重新梳理傳輸語法協商與解碼流程後恢復正常。
+    </li>
+  </ul>
+
+  <h3>玳康科技 <span class="when">2024–2025</span></h3>
+  <ul>
+    <li>醫學影像儲存、傳輸、查詢：支援 DICOM DIMSE-C 與 DICOMweb。</li>
+    <li>為 Raccoon PACS 撰寫超過 500 項後端測試。</li>
+    <li>定位並修復 HAPI FHIR ValueSet expand 問題，改接 Inferno Validator 上線。</li>
+  </ul>
+
+  <h3>接案</h3>
+  <ul>
+    <li>台中榮總：DICOM 去識別化、影像轉 FHIR。</li>
+    <li>晉弘科技：傷口 JPEG / PNG 影像轉 DICOM。</li>
+    <li>費斯科技：FHIR NGS 系統 SFTP 上傳工具。</li>
+  </ul>
+
+  <h3>碩士論文</h3>
+  <ul>
+    <li>
+      主題：整合放射科工作流程的 AI 腦部腫瘤以圖搜圖系統（<a
+        href="https://my-slide-chin0.vercel.app/s/master-degree-slide">論文投影片</a
+      >）。
+    </li>
+    <li>開發醫學影像 AI 服務平台，整合 PACS 與 AI 模型執行環境。</li>
+    <li>提供 RESTful API，讓模型自動從 PACS 檢索影像、執行推論並返回標註結果。</li>
+  </ul>
+
+  <h2 id="oss">開源</h2>
+  <ul>
+    <li>Burni：Node.js FHIR R4 Server，通過 AEGIS Touchstone 2,216 項測試。</li>
+    <li>
+      Raccoon / Raccoon-DICOM：DICOMweb PACS，參加並通過台灣 2020–2022
+      聯測，接近 600 項測試、85% 覆蓋率。
+    </li>
+    <li>
+      貢獻過 scalar、BlueLight 醫學影像檢視器，包含 j2k codec 記憶體優化約 70–80%。
+    </li>
+  </ul>
+
+  <h2 id="services">現有服務</h2>
+  <ul>
+    <li>IPS：健康存摺轉國際病患摘要 <span class="status">規劃中</span></li>
+    <li>dicom-playground：線上 DICOM 檢視與假資料產生 <span class="status">規劃中</span></li>
+    <li>Brigid：輕量影像服務，Raccoon 的最小重作版 <span class="status">原型</span></li>
+    <li>NTUNHS C+：北護課程查詢 <span class="status">已上線</span></li>
+  </ul>
+
+  <h2 id="skills">技能</h2>
+  <p>主要：JavaScript、TypeScript、Node.js、React</p>
+  <p>有經驗：Python、C#、Java、PostgreSQL、MongoDB、Docker</p>
+
+  <p>
+    GitHub：<a href="https://github.com/chinlinlee">https://github.com/chinlinlee</a
+    ><br />
+    完整履歷：<a href="https://www.cake.me/resumes/0-830a31"
+      >https://www.cake.me/resumes/0-830a31</a
+    ><br />
+    論文投影片：<a href="https://my-slide-chin0.vercel.app/s/master-degree-slide"
+      >https://my-slide-chin0.vercel.app/s/master-degree-slide</a
+    >
+  </p>
+</BaseLayout>

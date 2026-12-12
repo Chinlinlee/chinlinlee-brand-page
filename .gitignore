@@ -1,0 +1,6 @@
+# PRD 留在 repo 外，不進 git
+/docs/PRD.md
+node_modules/
+dist/
+.astro/
+

@@ -1,0 +1,155 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const fullTitle = `${title} — 李沁霖 Chin-Lin Lee`;
+const pathname = Astro.url.pathname;
+const onAbout = pathname.startsWith('/about');
+
+// About 頁章節錨點（側欄樹第二層）
+const sections = [
+  { id: 'experience', label: '我做過什麼' },
+  { id: 'oss', label: '開源' },
+  { id: 'services', label: '現有服務' },
+  { id: 'skills', label: '技能' },
+];
+const sectionHref = (id: string) => (onAbout ? `#${id}` : `/about#${id}`);
+
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- OG：網域待定，og:image 純文字版之後補 -->
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_TW" />
+  </head>
+  <body>
+    <div class="stage">
+      <div class="cloud cloud--b" aria-hidden="true"></div>
+
+      <!-- 桌面圖示 -->
+      <div class="desktop-icons" aria-label="桌面捷徑">
+        <a class="desktop-icon" href="/about">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"
+            ></path>
+            <path d="M3 10h18" fill="none"></path>
+          </svg>
+          <span class="desktop-icon__label">關於我</span>
+        </a>
+        <a class="desktop-icon" href="/">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 11.2 12 4l8 7.2V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1Z"
+            ></path>
+          </svg>
+          <span class="desktop-icon__label">首頁</span>
+        </a>
+        <a class="desktop-icon" href="https://github.com/chinlinlee">
+          <svg class="desktop-icon__github" viewBox="-2.5 -2.5 29 29" aria-hidden="true">
+            <circle cx="12" cy="12" r="10.5"></circle>
+            <path
+              d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+            ></path>
+          </svg>
+          <span class="desktop-icon__label">GitHub</span>
+        </a>
+        <a class="desktop-icon" href="https://www.cake.me/resumes/0-830a31">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 3h8l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"
+            ></path>
+            <path d="M14 3v4h4M8.5 12h7M8.5 15.5h7" fill="none"></path>
+          </svg>
+          <span class="desktop-icon__label">Cake 履歷</span>
+        </a>
+      </div>
+
+      <!-- 應用視窗 -->
+      <div class="window">
+        <div class="titlebar">
+          <span class="traffic" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="window-title">{title}</span>
+        </div>
+
+        <div class="toolbar">
+          <span class="toolbar__path">~/chinlinlee{pathname === '/' ? '' : pathname.replace(/\/$/, '')}</span>
+          <span class="toolbar__actions">
+            <a class="chip-btn" href="https://github.com/chinlinlee">GitHub ↗</a>
+            <a class="chip-btn" href="https://www.cake.me/resumes/0-830a31">Cake ↗</a>
+            <a class="chip-btn" href="https://my-slide-chin0.vercel.app/s/master-degree-slide">投影片 ↗</a>
+          </span>
+        </div>
+
+        <div class="window-body">
+          <aside class="sidebar">
+            <div class="user-card">
+              <div class="user-card__name">李沁霖 Chin-Lin Lee</div>
+              <div class="user-card__role">DICOM / FHIR ENGINEER<br />Node.js + TypeScript</div>
+            </div>
+
+            <nav aria-label="側欄導覽">
+              <p class="sidebar__group-title">DOCUMENTS</p>
+              <ul class="tree">
+                <li class="tree__item" aria-current={pathname === '/' ? 'page' : undefined}>
+                  <a href="/">首頁</a>
+                </li>
+                <li class="tree__item" aria-current={onAbout ? 'page' : undefined}>
+                  <a href="/about">關於我</a>
+                  <ul class="tree__children">
+                    {
+                      sections.map((s) => (
+                        <li>
+                          <a href={sectionHref(s.id)}>{s.label}</a>
+                        </li>
+                      ))
+                    }
+                  </ul>
+                </li>
+              </ul>
+            </nav>
+
+            <nav aria-label="外部連結">
+              <p class="sidebar__group-title">LINKS</p>
+              <ul class="tree">
+                <li class="tree__item">
+                  <a href="https://github.com/chinlinlee">GitHub <span class="tree__ext">↗</span></a>
+                </li>
+                <li class="tree__item">
+                  <a href="https://www.cake.me/resumes/0-830a31">Cake 完整履歷 <span class="tree__ext">↗</span></a>
+                </li>
+                <li class="tree__item">
+                  <a href="https://my-slide-chin0.vercel.app/s/master-degree-slide">論文投影片 <span class="tree__ext">↗</span></a>
+                </li>
+              </ul>
+            </nav>
+          </aside>
+
+          <main class="content" tabindex="0" aria-label="頁面內容">
+            <div class="content-inner">
+              <slot />
+            </div>
+          </main>
+        </div>
+
+        <div class="statusbar">
+          <span><span class="statusbar__dot" aria-hidden="true"></span>DICOM / FHIR — Chin-Lin Lee</span>
+          <span>© {year}</span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
