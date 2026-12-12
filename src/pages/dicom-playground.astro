@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="dicom-playground"
+  ogImage="/og-dicom-playground.png"
+  description="dicom-playground：線上 DICOM 檢視與假資料產生工具（dicom-snap 與 dicom-faker 合併），拖入 DICOM 直接看 Tag、調窗寬窗位、一鍵產生測試檔，規劃中。"
+>
+  <h1>dicom-playground</h1>
+  <p class="lede">線上 DICOM 檢視與假資料產生 <span class="status">規劃中</span></p>
+
+  <h2>這是什麼</h2>
+  <p>
+    線上 DICOM 檢視與假資料產生工具，由 dicom-snap 與 dicom-faker
+    合併而成。目標是讓 DICOM 的查看與測試不用另外裝軟體、不用碰真實病歷影像。
+  </p>
+
+  <h2>線上試用</h2>
+  <p>尚未上線，正在規劃中。最新進度會放在 GitHub（見上方連結）。</p>
+  <div class="hero-actions">
+    <a class="big-btn" href="https://github.com/chinlinlee">GitHub ↗</a>
+  </div>
+
+  <h2>規劃中的功能</h2>
+  <ul>
+    <li>拖 DICOM 進來直接看，免登入。</li>
+    <li>看 DICOM Tag、調窗寬窗位、匯出 PNG。</li>
+    <li>一鍵產生假 DICOM 測試檔。</li>
+    <li>內建範例影像、分享連結。</li>
+    <li>之後補英文版。</li>
+  </ul>
+
+  <h2>常見問題</h2>
+  <h3>現在有線上版嗎？</h3>
+  <p>還沒有，這個服務目前是規劃中。</p>
+  <h3>為什麼需要假資料產生？</h3>
+  <p>
+    開發與測試 PACS、DICOMweb 時經常需要可控的測試影像，用假 DICOM
+    就不用拿真實病歷影像來測。
+  </p>
+</BaseLayout>

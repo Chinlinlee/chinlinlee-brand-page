@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="NTUNHS C+"
+  ogImage="/og-ntunhs-c-plus.png"
+  description="NTUNHS C+：北護課程查詢與預排課表工具，含衝堂檢查，已上線（Next.js 靜態匯出 + course-crawler Worker API，部署於 GitHub Pages）。"
+>
+  <h1>NTUNHS C+</h1>
+  <p class="lede">北護課程查詢與預排課表 <span class="status">已上線</span></p>
+
+  <h2>這是什麼</h2>
+  <p>
+    國立臺北護理健康大學（北護）的課程查詢與預排課表工具，讓選課前可以先查課、排課，並檢查時間衝堂。
+  </p>
+
+  <h2>線上試用</h2>
+  <div class="hero-actions">
+    <a
+      class="big-btn big-btn--primary"
+      href="https://ntunhs-course-ecosystem.github.io/ntunhs-c-plus/"
+      >前往 NTUNHS C+ ↗</a
+    >
+  </div>
+
+  <h2>功能</h2>
+  <ul>
+    <li>課程查詢。</li>
+    <li>預排課表與衝堂檢查。</li>
+    <li>前端為 Next.js 靜態匯出，資料由 course-crawler Worker API 提供。</li>
+    <li>已部署於 GitHub Pages。</li>
+  </ul>
+
+  <h2>常見問題</h2>
+  <h3>課程資料從哪來？</h3>
+  <p>由 course-crawler Worker API 提供課程資料，前端讀取後呈現。</p>
+  <h3>這頁和線上站的差別？</h3>
+  <p>
+    這頁是介紹頁，實際工具在線上站，點上方「前往 NTUNHS C+」即可使用。
+  </p>
+</BaseLayout>

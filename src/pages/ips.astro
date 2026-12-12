@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="IPS"
+  ogImage="/og-ips.png"
+  description="IPS 國際病患摘要：把健康存摺資料轉成 IPS 格式的工具（tw-nhi-to-ips），CLI 已通，線上拖放試用與授權規劃中，李沁霖 Chin-Lin Lee（DICOM / FHIR 工程師）。"
+>
+  <h1>IPS</h1>
+  <p class="lede">健康存摺轉國際病患摘要 <span class="status">規劃中</span></p>
+
+  <h2>這是什麼</h2>
+  <p>
+    把健康存摺的資料，轉成國際病患摘要（IPS，International Patient
+    Summary）格式的工具，專案代號 tw-nhi-to-ips。
+  </p>
+
+  <h2>線上試用</h2>
+  <p>
+    網頁試用尚未上線。目前 CLI 已通，正在規劃免費線上拖放試用版：試用看摘要，完整轉出走授權，定價尚未決定。試用上線前會先寫清楚隱私說明，原始檔案不留存再開放使用。
+  </p>
+  <div class="hero-actions">
+    <a class="big-btn" href="https://github.com/chinlinlee">GitHub ↗</a>
+  </div>
+
+  <h2>現況與規劃方向</h2>
+  <ul>
+    <li>CLI 已通（tw-nhi-to-ips）。</li>
+    <li>規劃中：免費線上拖放試用版，試用看摘要。</li>
+    <li>規劃中：B2B 授權，完整 IPS 匯出。</li>
+    <li>定價未定。</li>
+  </ul>
+
+  <h2>常見問題</h2>
+  <h3>現在能試用嗎？</h3>
+  <p>
+    網頁試用還沒上線，CLI 已通。最新進度會放在 GitHub（見上方連結）。
+  </p>
+  <h3>我的健康資料會被留存嗎？</h3>
+  <p>
+    試用上線前會先公布隱私說明，原則上原始檔案不留存。正式版以屆時的隱私說明為準。
+  </p>
+</BaseLayout>

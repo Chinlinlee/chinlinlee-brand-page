@@ -4,9 +4,10 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description: string;
+  ogImage?: string;
 }
 
-const { title, description } = Astro.props;
+const { title, description, ogImage: ogImagePath = '/og.png' } = Astro.props;
 const fullTitle = `${title} — 李沁霖 Chin-Lin Lee`;
 const pathname = Astro.url.pathname;
 const onAbout = pathname.startsWith('/about');
@@ -14,7 +15,7 @@ const onAbout = pathname.startsWith('/about');
 // SEO：canonical / OG / 結構化資料皆由 astro.config 的 site 產生
 const site = Astro.site ?? new URL('https://chinlinlee-brand-page.pages.dev');
 const canonical = new URL(pathname, site);
-const ogImage = new URL('/og.png', site);
+const ogImage = new URL(ogImagePath, site);
 
 // 選配 hooks：值由環境變數注入（見 .env.example），未設定就不輸出
 const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION as string | undefined;
@@ -66,6 +67,14 @@ const sections = [
 ];
 const sectionHref = (id: string) => (onAbout ? `#${id}` : `/about#${id}`);
 
+// 服務頁導覽（側欄 SERVICES）
+const services = [
+  { href: '/ips', label: 'IPS' },
+  { href: '/dicom-playground', label: 'dicom-playground' },
+  { href: '/brigid', label: 'Brigid' },
+  { href: '/ntunhs-c-plus', label: 'NTUNHS C+' },
+];
+
 const year = new Date().getFullYear();
 ---
 
@@ -90,6 +99,7 @@ const year = new Date().getFullYear();
     <meta property="og:image" content={ogImage.href} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={fullTitle} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
@@ -186,6 +196,24 @@ const year = new Date().getFullYear();
                     }
                   </ul>
                 </li>
+              </ul>
+            </nav>
+
+            <nav aria-label="服務導覽">
+              <p class="sidebar__group-title">SERVICES</p>
+              <ul class="tree">
+                {
+                  services.map((s) => (
+                    <li
+                      class="tree__item"
+                      aria-current={
+                        pathname === s.href || pathname === `${s.href}/` ? 'page' : undefined
+                      }
+                    >
+                      <a href={s.href}>{s.label}</a>
+                    </li>
+                  ))
+                }
               </ul>
             </nav>
 
