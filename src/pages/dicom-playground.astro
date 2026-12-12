@@ -5,10 +5,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <BaseLayout
   title="dicom-playground"
   ogImage="/og-dicom-playground.png"
-  description="dicom-playground：線上 DICOM 檢視與假資料產生工具（dicom-snap 與 dicom-faker 合併），拖入 DICOM 直接看 Tag、調窗寬窗位、一鍵產生測試檔，規劃中。"
+  description="dicom-playground：線上 DICOM 工具箱（dicom-snap 與 dicom-faker 合併），拖入 DICOM 直接看 Tag、調窗寬窗位、匯出 PNG、一鍵產生假 DICOM 測試檔。檔案只在本機瀏覽器處理。"
 >
   <h1>dicom-playground</h1>
-  <p class="lede">線上 DICOM 檢視與假資料產生 <span class="status">規劃中</span></p>
+  <p class="lede">線上 DICOM 檢視與假資料產生 <span class="status">已上線</span></p>
 
   <h2>這是什麼</h2>
   <p>
@@ -17,23 +17,23 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </p>
 
   <h2>線上試用</h2>
-  <p>尚未上線，正在規劃中。最新進度會放在 GitHub（見上方連結）。</p>
+  <p>已上線，免安裝、免登入，檔案只在你的瀏覽器本機處理，不會上傳到伺服器。</p>
   <div class="hero-actions">
-    <a class="big-btn" href="https://github.com/chinlinlee">GitHub ↗</a>
+    <a class="big-btn" href="https://dicom-playground.chin0.com">前往 DICOM Playground ↗</a>
+    <a href="https://github.com/Chinlinlee/dicom-playground">GitHub repo</a>
   </div>
 
-  <h2>規劃中的功能</h2>
+  <h2>功能</h2>
   <ul>
-    <li>拖 DICOM 進來直接看，免登入。</li>
-    <li>看 DICOM Tag、調窗寬窗位、匯出 PNG。</li>
-    <li>一鍵產生假 DICOM 測試檔。</li>
-    <li>內建範例影像、分享連結。</li>
-    <li>之後補英文版。</li>
+    <li>拖 DICOM 進來直接看影像，支援 uncompressed、RLE、JPEG、JPEG-LS、JPEG 2000、HTJ2K 等格式。</li>
+    <li>看 DICOM Tag（可搜尋、複製）、調窗寬窗位、匯出 PNG 截圖。</li>
+    <li>一鍵產生假 DICOM 測試檔（zip 下載），不用碰真實病歷影像。</li>
+    <li>內建去識別化範例影像，進頁就能試。</li>
   </ul>
 
   <h2>常見問題</h2>
   <h3>現在有線上版嗎？</h3>
-  <p>還沒有，這個服務目前是規劃中。</p>
+  <p>有，已在 <a href="https://dicom-playground.chin0.com">dicom-playground.chin0.com</a> 上線，免費使用。</p>
   <h3>為什麼需要假資料產生？</h3>
   <p>
     開發與測試 PACS、DICOMweb 時經常需要可控的測試影像，用假 DICOM
