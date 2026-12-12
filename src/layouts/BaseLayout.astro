@@ -11,6 +11,52 @@ const fullTitle = `${title} — 李沁霖 Chin-Lin Lee`;
 const pathname = Astro.url.pathname;
 const onAbout = pathname.startsWith('/about');
 
+// SEO：canonical / OG / 結構化資料皆由 astro.config 的 site 產生
+const site = Astro.site ?? new URL('https://chinlinlee-brand-page.pages.dev');
+const canonical = new URL(pathname, site);
+const ogImage = new URL('/og.png', site);
+
+// 選配 hooks：值由環境變數注入（見 .env.example），未設定就不輸出
+const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION as string | undefined;
+const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION as string | undefined;
+const cfAnalyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN as string | undefined;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${site.href}#person`,
+      name: 'Chin-Lin Lee',
+      alternateName: '李沁霖',
+      url: site.href,
+      jobTitle: 'DICOM / FHIR 工程師',
+      knowsAbout: ['DICOM', 'DICOMweb', 'FHIR', 'PACS', '醫療影像互通'],
+      sameAs: ['https://github.com/chinlinlee', 'https://www.cake.me/resumes/0-830a31'],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site.href}#website`,
+      name: '李沁霖 Chin-Lin Lee',
+      url: site.href,
+      inLanguage: 'zh-Hant',
+      publisher: { '@id': `${site.href}#person` },
+    },
+  ],
+};
+
+const breadcrumb =
+  pathname === '/'
+    ? null
+    : {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: '首頁', item: new URL('/', site).href },
+          { '@type': 'ListItem', position: 2, name: title, item: canonical.href },
+        ],
+      };
+
 // About 頁章節錨點（側欄樹第二層）
 const sections = [
   { id: 'experience', label: '我做過什麼' },
@@ -32,11 +78,31 @@ const year = new Date().getFullYear();
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <!-- OG：網域待定，og:image 純文字版之後補 -->
+    <link rel="canonical" href={canonical.href} />
+    {googleVerification && <meta name="google-site-verification" content={googleVerification} />}
+    {bingVerification && <meta name="msvalidate.01" content={bingVerification} />}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="zh_TW" />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:site_name" content="李沁霖 Chin-Lin Lee" />
+    <meta property="og:image" content={ogImage.href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage.href} />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    {breadcrumb && <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />}
+    {cfAnalyticsToken && (
+      <script
+        is:inline
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: cfAnalyticsToken })}
+      ></script>
+    )}
   </head>
   <body>
     <div class="stage">
